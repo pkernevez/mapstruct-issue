@@ -1,0 +1,85 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.6</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+  <groupId>tech.lightframe.shift</groupId>
+  <artifactId>PbMapStruct</artifactId>
+  <packaging>jar</packaging>
+  <version>1.0-SNAPSHOT</version>
+  <name>PbMapStruct Maven Webapp</name>
+  <url>http://maven.apache.org</url>
+    <properties>
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <maven.compiler.source>23</maven.compiler.source>
+        <maven.compiler.target>23</maven.compiler.target>
+    </properties>
+  <dependencies>
+      <dependency>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>org.junit.platform</groupId>
+          <artifactId>junit-platform-suite-engine</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>org.mockito</groupId>
+          <artifactId>mockito-core</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>org.mockito</groupId>
+          <artifactId>mockito-junit-jupiter</artifactId>
+          <scope>test</scope>
+      </dependency>
+      <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-context</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>io.hypersistence</groupId>
+          <artifactId>hypersistence-tsid</artifactId>
+          <version>2.1.4</version>
+      </dependency>
+      <dependency>
+          <groupId>org.mapstruct</groupId>
+          <artifactId>mapstruct</artifactId>
+          <version>${mapstruct.version}</version>
+      </dependency>
+
+  </dependencies>
+  <build>
+    <finalName>PbMapStruct</finalName>
+  <plugins>
+      <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <executions>
+              <execution>
+                  <id>default-compile</id>
+                  <configuration>
+                      <annotationProcessorPaths>
+                          <path>
+                              <groupId>org.mapstruct</groupId>
+                              <artifactId>mapstruct-processor</artifactId>
+                              <version>${mapstruct.version}</version>
+                          </path>
+                      </annotationProcessorPaths>
+                      <compilerArgs>
+                          <arg>-Amapstruct.defaultComponentModel=spring</arg>
+                          <arg>-Amapstruct.unmappedTargetPolicy=ERROR</arg>
+                          <arg>-Amapstruct.unmappedSourcePolicy=IGNORE</arg>
+                          <arg>-Xlint:unchecked</arg>
+                      </compilerArgs>
+                  </configuration>
+              </execution>
+          </executions>
+      </plugin>
+  </plugins>
+  </build>
+</project>
